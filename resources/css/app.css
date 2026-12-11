@@ -1,0 +1,560 @@
+@import './tokens.css';
+@import './fonts.css';
+@import 'tailwindcss';
+
+/* Strategi mode gelap berbasis class (untuk panel, Fase 1B). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Pemetaan token ke utilitas Tailwind v4. */
+@theme {
+    --color-nila: #1b2a49;
+    --color-mengkudu: #a23b2a;
+    --color-kapas: #f6efe3;
+    --color-emas: #c48a2c;
+    --color-sirih: #3f6b4e;
+    --color-arang: #1e1a17;
+    --color-permukaan: #fffdf8;
+    --color-garis: #ddd2bd;
+    --color-redup: #5c554a;
+
+    --font-judul: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-isi: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Dasar: isi minimal 16px, tinggi baris 1,6, radius 6-10px. */
+body {
+    font-family: var(--font-isi);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--latar);
+    color: var(--teks);
+}
+
+.font-judul {
+    font-family: var(--font-judul);
+}
+
+/* Fokus keyboard yang jelas di semua elemen interaktif. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--emas-lontar);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Ikon tema panel: hanya satu yang tampil sesuai mode. */
+.hanya-gelap {
+    display: none;
+}
+
+.dark .hanya-gelap {
+    display: inline-flex;
+}
+
+.dark .hanya-terang {
+    display: none;
+}
+
+/* Tombol kecil baris aksi: sekunder mengikuti --nila (terang 14,01:1,
+   gelap 10,64:1); bahaya memakai token tolak (terang 9,87:1; gelap 11,05:1). */
+.tombol-kecil-sekunder {
+    color: var(--nila);
+    border-color: var(--nila);
+    border-radius: var(--radius);
+}
+
+.tombol-kecil-bahaya {
+    color: #7a2418;
+    border-color: #7a2418;
+    border-radius: var(--radius);
+}
+
+.dark .tombol-kecil-bahaya {
+    color: #f6cfc8;
+    border-color: #f6cfc8;
+}
+
+/* Cetak laporan: hanya konten tabel. */
+@media print {
+    #panel-sidebar,
+    #panel-topbar,
+    #konten-panel form[role='search'],
+    .no-cetak {
+        display: none !important;
+    }
+
+    #panel-wrap {
+        padding-left: 0 !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+}
+/* Select panel kustom: panah SVG sendiri, konsisten terang/gelap. */
+.select-panel {
+    appearance: none;
+    -webkit-appearance: none;
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%231b2a49' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.dark .select-panel {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23b9b2a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Kolom form: nilai terang = tampilan lama; .dark menimpa warna saja. */
+.input-panel {
+    background-color: #ffffff;
+    border-color: var(--garis);
+    color: var(--arang);
+}
+
+.input-panel::placeholder {
+    color: #5c554a;
+    opacity: 1;
+}
+
+.dark .input-panel {
+    background-color: var(--input-latar);
+    border-color: var(--input-garis);
+    color: var(--input-teks);
+}
+
+.dark .input-panel::placeholder {
+    color: var(--input-redup);
+}
+
+.dark .input-panel:focus-visible {
+    outline: 3px solid var(--input-fokus);
+    outline-offset: 1px;
+}
+
+.input-panel:disabled {
+    opacity: 0.6;
+}
+
+.input-panel[readonly] {
+    border-style: dashed;
+}
+
+/* Kalender bawaan ikut gelap; ikon bisa diklik. */
+input[type='date'].input-panel::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+/* Kotak centang: tint token di mode gelap, fokus jelas di dua mode. */
+.dark input[type='checkbox'] {
+    accent-color: var(--mengkudu);
+}
+
+input[type='checkbox']:focus-visible {
+    outline: 3px solid var(--input-fokus, #1b2a49);
+    outline-offset: 2px;
+}
+
+/* Sakelar murni CSS (tanpa JS): rel boron + kenop bertoken dua mode. */
+.sakelar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.rel-sakelar {
+    position: relative;
+    flex-shrink: 0;
+    width: 3.25rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background-color: #5c554a;
+    transition: background-color 0.15s;
+}
+
+.rel-sakelar .kenop-sakelar {
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    transition: left 0.15s;
+}
+
+.sakelar input:checked + .rel-sakelar {
+    background-color: var(--mengkudu);
+}
+
+.sakelar input:checked + .rel-sakelar .kenop-sakelar {
+    left: calc(100% - 1.55rem);
+}
+
+.dark .rel-sakelar {
+    background-color: var(--input-redup);
+}
+
+.dark .rel-sakelar .kenop-sakelar {
+    background-color: #0b111e;
+}
+
+.dark .sakelar input:checked + .rel-sakelar {
+    background-color: var(--mengkudu);
+}
+
+.sakelar input:focus-visible + .rel-sakelar {
+    outline: 3px solid var(--input-fokus, #1b2a49);
+    outline-offset: 2px;
+}
+
+.sakelar .teks-aktif {
+    display: none;
+}
+
+.sakelar input:checked ~ .teks-aktif {
+    display: inline;
+}
+
+.sakelar input:checked ~ .teks-mati {
+    display: none;
+}
+
+/* Bilah aksi formulir: menempel bawah saat formulir panjang di HP. */
+.aksi-formulir {
+    position: sticky;
+    bottom: 0;
+    margin-top: 1.25rem;
+    padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+    background-color: var(--permukaan);
+    border-top: 1px solid var(--garis);
+}
+
+/* Panel lipat filter: tertutup di mobile, selalu terbuka >= 640px. */
+.filter-panel {
+    display: none;
+}
+
+.filter-panel-buka {
+    display: block;
+}
+
+@media (min-width: 640px) {
+    .filter-panel {
+        display: block;
+    }
+
+    .filter-toggle {
+        display: none;
+    }
+}
+
+/* Tabel kartu < 640px: baris menjadi kartu berlabel. */
+@media (max-width: 639px) {
+    .tabel-kartu thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    table.tabel-kartu,
+    .tabel-kartu tbody {
+        display: block;
+        min-width: 0;
+        width: 100%;
+    }
+
+    table.tabel-kartu {
+        background-color: transparent;
+        border: 0;
+    }
+
+    /* Spesifisitas dilebihkan dari `.tabel-panel tbody tr` di bawah
+       agar height:44px desktop tidak mengunci tinggi kartu. */
+    table.tabel-kartu tbody tr {
+        display: block;
+        height: auto;
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        background-color: var(--permukaan);
+        margin-bottom: 0.75rem;
+    }
+
+    .tabel-kartu tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: baseline;
+        border-top: 1px solid var(--garis);
+        padding: 0.65rem 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .tabel-kartu tbody td > * {
+        min-width: 0;
+    }
+
+    /* Sel tanpa label (mis. baris empty-state): tanpa kolom label. */
+    .tabel-kartu tbody td:not([data-label]) {
+        display: block;
+    }
+
+    .tabel-kartu tbody td:not([data-label])::before {
+        content: none;
+    }
+
+    .tabel-kartu tbody td:first-child {
+        border-top: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    .tabel-kartu tbody td::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        min-width: 6.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        opacity: 0.8;
+    }
+
+    .tabel-kartu tbody td[data-label='Aksi'] {
+        display: block;
+    }
+
+    .tabel-kartu tbody td[data-label='Aksi']::before {
+        content: none;
+    }
+
+    .tabel-kartu tbody td[data-label='Aksi'] > div > a,
+    .tabel-kartu tbody td[data-label='Aksi'] > div > div {
+        display: block;
+        margin-top: 0.5rem;
+    }
+
+    .tabel-kartu tbody td[data-label='Aksi'] > div > div:first-child {
+        margin-top: 0;
+    }
+
+    .tabel-kartu tbody td[data-label='Aksi'] > a {
+        display: inline-flex;
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+        align-items: center;
+    }
+
+    .tabel-kartu tbody td[data-label='Aksi'] a,
+    .tabel-kartu tbody td[data-label='Aksi'] button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Tabel beku + petunjuk geser (Laporan). */
+.tabel-geser {
+    position: relative;
+}
+
+.tabel-geser::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 1.5rem;
+    background: linear-gradient(to right, transparent, rgba(27, 42, 73, 0.12));
+    pointer-events: none;
+}
+
+.dark .tabel-geser::after {
+    background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.4));
+}
+
+.tabel-beku thead th:first-child,
+.tabel-beku tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+}
+
+.tabel-beku tbody td:first-child {
+    background-color: var(--permukaan);
+}
+
+/* Kolom beku hanya untuk layar lebar: di mobile kolom pertama yang
+   lengket menimpa sel lain saat digeser, jadi kembalikan statis. */
+@media (max-width: 639px) {
+    .tabel-beku thead th:first-child,
+    .tabel-beku tbody td:first-child {
+        position: static;
+    }
+}
+
+/* Breadcrumb ringkas di mobile. */
+@media (max-width: 639px) {
+    .breadcrumb ol {
+        flex-wrap: nowrap;
+        overflow: hidden;
+        font-size: 0.8rem;
+    }
+
+    .breadcrumb li:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+/* Judul kelompok menu sidebar: kapital redup; garis pemisah saat ciut. */
+.judul-kelompok {
+    margin: 0.9rem 0.75rem 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(246, 239, 227, 0.6);
+}
+
+.sidebar-ciut .judul-kelompok {
+    height: 0;
+    margin: 0.8rem 0.9rem 0;
+    padding: 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(246, 239, 227, 0.25);
+}
+
+/* Lencana angka menu: pil emas; titik kecil di pojok ikon saat ciut. */
+.lencana-panel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    padding: 0 0.4rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background-color: var(--emas-lontar);
+    color: var(--arang);
+}
+
+.sidebar-ciut .tautan-panel {
+    position: relative;
+    justify-content: center;
+}
+
+.sidebar-ciut .lencana-panel {
+    position: absolute;
+    top: 5px;
+    left: calc(50% - 3px);
+    min-width: 0;
+    width: 12px;
+    height: 12px;
+    padding: 0;
+}
+
+.sidebar-ciut .lencana-panel .angka-lencana {
+    display: none;
+}
+
+/* Fokus keyboard jelas di dalam sidebar. */
+#panel-sidebar a:focus-visible,
+#panel-sidebar button:focus-visible {
+    outline: 3px solid var(--emas-lontar);
+    outline-offset: 2px;
+}
+
+/* Sidebar panel: lebar dikendalikan class pra-render di <html>
+   (diatur skrip kecil di <head>) agar tidak berkedip saat reload. */
+@media (min-width: 1024px) {
+    #panel-wrap {
+        padding-left: 16rem;
+    }
+
+    .sidebar-ciut #panel-wrap {
+        padding-left: 5rem;
+    }
+
+    .sidebar-ciut #panel-sidebar {
+        width: 5rem;
+    }
+
+    .sidebar-ciut #panel-sidebar .label-sidebar {
+        display: none;
+    }
+
+    .sidebar-ciut #panel-sidebar .motif-sidebar {
+        display: none;
+    }
+}
+
+/* Tabel panel: baris >= 44px, header lengket, geser horizontal mandiri.
+   Warna header diatur di sini (bukan inline) agar varian .dark berlaku:
+   terang #F6EFE3 di nila (12,47:1), gelap #F1E9DA di sidebar (15,64:1). */
+.tabel-panel thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;
+    background-color: var(--nila);
+    color: #f6efe3;
+}
+
+.dark .tabel-panel thead th {
+    background-color: var(--sidebar);
+    color: #f1e9da;
+}
+
+/* min-height diabaikan pada sel tabel; height di baris = tinggi minimum. */
+.tabel-panel tbody tr {
+    height: 44px;
+    border-top: 1px solid var(--garis);
+}
+
+.tabel-panel th:last-child,
+.tabel-panel td:last-child {
+    padding-right: 1rem;
+}
+
+/* Segmented control: tombol menyatu, aktif bukan warna saja. */
+.segmented > a + a {
+    border-left: 2px solid var(--garis);
+}
+
+.seg-aktif {
+    background-color: var(--nila);
+    color: #f6efe3;
+}
+
+.dark .seg-aktif {
+    background-color: var(--nila);
+    color: #0b111e;
+}
+
+/* Motif tenun: opasitas di belakang teks maksimal 8%. */
+.motif-latar {
+    opacity: 0.08;
+}
+
+/* Angka tabular agar deretan angka sejajar (nomor, statistik, tabel). */
+.angka {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Hormati prefers-reduced-motion: tidak ada animasi motif. */
+@media (prefers-reduced-motion: reduce) {
+    .motif-latar {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto;
+    }
+}

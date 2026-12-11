@@ -1,0 +1,81 @@
+/*
+ * SIBANSOS SBD — Design Tokens "TENUN DIGITAL"
+ * Satu-satunya sumber token warna & status. Dipakai portal publik DAN panel.
+ * Keputusan desain: semua pasangan teks/latar di bawah ini lolos WCAG AA
+ * (teks biasa >= 4,5:1), diverifikasi scripts/cek-kontras.mjs.
+ * --emas-lontar DILARANG sebagai warna teks di atas --kapas (2,62:1).
+ */
+
+:root {
+    /* Warna dasar */
+    --nila: #1b2a49; /* utama, judul, sidebar | di kapas 12,47:1 */
+    --mengkudu: #a23b2a; /* aksi utama | putih di atasnya 6,57:1 */
+    --kapas: #f6efe3; /* latar halaman */
+    --emas-lontar: #c48a2c; /* highlight | HANYA latar + teks --arang (5,78:1) */
+    --hijau-sirih: #3f6b4e; /* status disetujui | putih di atasnya 6,13:1 */
+    --arang: #1e1a17; /* teks isi | di kapas 15,12:1 */
+
+    /* Turunan fungsional (mode terang) */
+    --latar: var(--kapas);
+    --permukaan: #fffdf8;
+    --garis: #ddd2bd;
+    --teks: var(--arang);
+    --teks-redup: #5c554a; /* di kapas 6,44:1 */
+    --judul: var(--nila);
+
+    /* TOKEN STATUS — mode terang (latar + teks + ikon, selalu ketiganya) */
+    --st-diajukan-latar: #e4e8f0;
+    --st-diajukan-teks: #1b2a49; /* 11,60:1 */
+    --st-perbaikan-latar: #f3dfc0;
+    --st-perbaikan-teks: #6b3f08; /* 6,89:1 */
+    --st-verifikasi-latar: #c48a2c;
+    --st-verifikasi-teks: #1e1a17; /* 5,78:1 */
+    --st-setuju-latar: #3f6b4e;
+    --st-setuju-teks: #ffffff; /* 6,13:1 */
+    --st-tolak-latar: #f4d9d4;
+    --st-tolak-teks: #7a2418; /* 7,51:1 */
+
+    /* Bentuk */
+    --radius: 8px;
+}
+
+/*
+ * PALET MODE GELAP — panel Petugas/Admin (selector .dark, class strategy).
+ * Keputusan desain: badge status mode gelap memakai pasangan tersendiri,
+ * bukan dipakai ulang dari mode terang, agar tetap terbaca di latar gelap.
+ */
+.dark {
+    --latar: #0f1624; /* latar halaman | teks #f1e9da di atasnya 15,00:1 */
+    --permukaan: #18223a; /* kartu | teks di atasnya 13,10:1 */
+    --sidebar: #0b111e;
+    --garis: #2a3858;
+    --teks: #f1e9da;
+    --teks-redup: #b9b2a3; /* di latar 8,58:1 */
+    --judul: #f6efe3;
+    --nila: #c9d4ee; /* nila versi terang untuk teks/ikon di mode gelap */
+
+    /* Tombol utama mode gelap: latar #d9705c + teks #0b111e (5,77:1).
+       Putih di atas #d9705c hanya 3,27:1 sehingga DILARANG. */
+    --mengkudu: #d9705c;
+    --tombol-utama-teks: #0b111e;
+
+    /* Badge status mode gelap (pasangan tersendiri) */
+    --st-diajukan-latar: #1b2a49;
+    --st-diajukan-teks: #d5ddf2; /* 10,48:1 */
+    --st-perbaikan-latar: #3a2708;
+    --st-perbaikan-teks: #f3dfc0; /* 10,94:1 */
+    --st-verifikasi-latar: #e0a83e;
+    --st-verifikasi-teks: #1e1a17; /* 8,10:1 */
+    --st-setuju-latar: #2f6b45;
+    --st-setuju-teks: #ffffff; /* 6,34:1 */
+    --st-tolak-latar: #4a140c;
+    --st-tolak-teks: #f6cfc8; /* 10,51:1 */
+
+    /* Form mode gelap: latar input sedikit lebih gelap dari kartu (#18223a) */
+    --input-latar: #131c30; /* teks #f1e9da di atasnya 14,08:1 */
+    --input-garis: #2a3858;
+    --input-teks: #f1e9da;
+    --input-redup: #b9b2a3; /* placeholder 8,06:1 */
+    --input-fokus: #e0a83e; /* cincin fokus 7,96:1 */
+    color-scheme: dark;
+}

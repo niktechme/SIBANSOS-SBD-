@@ -1,0 +1,32 @@
+/*
+ * SIBANSOS SBD — Font self-hosted dari paket @fontsource (tanpa CDN).
+ * Anggaran: hanya woff2 subset latin, font-display swap.
+ * - Fraunces 600 (judul), Plus Jakarta Sans 400+600 (isi/antarmuka).
+ * Berkas disalin dari node_modules ke public/fonts agar hanya 3 file
+ * latin yang dikirim (total ±41 KB, di bawah anggaran 100 KB).
+ * Hanya Plus Jakarta Sans 400 yang di-preload (lihat layouts/publik).
+ */
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/fraunces-latin-600-normal.woff2') format('woff2');
+}
