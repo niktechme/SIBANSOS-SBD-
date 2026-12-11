@@ -1,0 +1,143 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versi rilis untuk dry-run (mis. 1.0.0)'
+        required: true
+        type: string
+      dry_run:
+        description: 'Dry run (hanya build + artifact, tanpa GitHub Release)'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Siapkan PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, ctype, curl, dom, fileinfo, gd, mbstring, openssl, pdo, pdo_mysql, tokenizer, xml, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Siapkan Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependensi (dengan dev, untuk pengujian)
+        run: composer install --prefer-dist --no-interaction
+
+      - name: Build aset frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Siapkan .env CI dan kunci aplikasi (hanya untuk test)
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+
+      - name: Jalankan test suite (gate rilis)
+        run: vendor/bin/pest --compact
+
+      - name: Instal ulang dependensi produksi saja
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --classmap-authoritative --no-interaction
+
+      - name: Tentukan versi
+        id: version
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Rakit folder rilis
+        shell: bash
+        run: |
+          mkdir -p dist-app
+          rsync -a \
+            --exclude '.git/' \
+            --exclude 'node_modules/' \
+            --exclude 'tests/' \
+            --exclude '.env' \
+            --exclude 'database/*.sqlite' \
+            --exclude 'public/hot' \
+            --exclude 'storage/logs/*' \
+            --exclude 'storage/framework/cache/data/*' \
+            --exclude 'storage/framework/sessions/*' \
+            --exclude 'storage/framework/views/*' \
+            --exclude 'bootstrap/cache/*' \
+            --exclude 'docs/tangkapan/' \
+            ./ dist-app/
+          # Kembalikan folder skeleton yang wajib ada di sisi pelanggan
+          mkdir -p dist-app/storage/logs dist-app/storage/framework/cache/data \
+                   dist-app/storage/framework/sessions dist-app/storage/framework/views \
+                   dist-app/storage/app/private/berkas dist-app/storage/app/public \
+                   dist-app/bootstrap/cache
+          touch dist-app/storage/logs/.gitignore dist-app/bootstrap/cache/.gitignore
+          cat > dist-app/version.json <<EOF
+          {"version":"${{ steps.version.outputs.version }}","releasedAt":"$(date -u +%Y-%m-%dT%H:%M:%SZ)"}
+          EOF
+
+      - name: Buat zip rilis + checksum + manifest
+        shell: bash
+        run: |
+          ZIP_NAME="Sibansos-${{ steps.version.outputs.version }}-win-x64.zip"
+          (cd dist-app && zip -qr "../$ZIP_NAME" .)
+          SHA256=$(sha256sum "$ZIP_NAME" | awk '{print $1}')
+          SIZE=$(stat -c%s "$ZIP_NAME")
+          echo "$SHA256  $ZIP_NAME" > SHA256SUMS.txt
+          cat > manifest.json <<EOF
+          {
+            "version": "${{ steps.version.outputs.version }}",
+            "releasedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "zip": "$ZIP_NAME",
+            "sha256": "$SHA256",
+            "sizeBytes": $SIZE,
+            "minLauncherVersion": "0.1.0",
+            "notesUrl": "https://github.com/${{ github.repository }}/releases/tag/${{ steps.version.outputs.tag }}"
+          }
+          EOF
+          echo "zip: $ZIP_NAME sha256: $SHA256 size: $SIZE"
+
+      - name: Unggah artifact (dry-run / pemeriksaan)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sibansos-${{ steps.version.outputs.version }}-win-x64
+          path: |
+            Sibansos-${{ steps.version.outputs.version }}-win-x64.zip
+            SHA256SUMS.txt
+            manifest.json
+
+      - name: Terbitkan GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: SIBANSOS SBD ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            Sibansos-${{ steps.version.outputs.version }}-win-x64.zip
+            SHA256SUMS.txt
+            manifest.json
