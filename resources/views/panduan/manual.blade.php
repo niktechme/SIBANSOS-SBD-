@@ -7,7 +7,7 @@
     <title>Panduan Pengguna SIBANSOS SBD</title>
     <style>
         @page { size: A4; margin: 1.8cm; }
-        body { font-family: Helvetica, Arial, sans-serif; font-size: 11.5px; color: #1e1a17; line-height: 1.55; }
+        body { font-family: 'DejaVu Sans', sans-serif; font-size: 11.5px; color: #1e1a17; line-height: 1.55; }
         .kop { text-align: center; margin-bottom: 4px; }
         .kop h1 { font-size: 22px; color: #1b2a49; margin: 0; }
         .kop p { margin: 2px 0 0; font-size: 11px; }
@@ -23,9 +23,11 @@
         .ss b { display: block; font-size: 12px; color: #1b2a49; margin-bottom: 4px; }
         .ss span { font-size: 10px; }
         .info { background: #e4e8f0; border-left: 4px solid #1b2a49; padding: 8px 10px; margin: 8px 0; font-size: 11px; }
-        .pagenum:before { content: counter(page); }
-        .pagecount:before { content: counter(pages); }
-        .kaki { font-size: 9px; margin-top: 12px; text-align: center; }
+        h2, h3 { page-break-after: avoid; }
+        .gambar { page-break-inside: avoid; margin: 8px 0 14px; text-align: center; }
+        .gambar-judul { font-size: 12px; color: #1b2a49; margin: 0 0 4px; }
+        .gambar-bingkai { margin: 0; }
+        .gambar img { width: 100%; max-width: 100%; height: auto; border: 1px solid #ddd2bd; }
     </style>
 </head>
 <body>
@@ -51,7 +53,7 @@
         <li>Buka halaman utama, klik <b>Daftar</b>, isi nama, email, dan sandi (min. 8 karakter).</li>
         <li>Masuk dengan email dan sandi. Bila lupa, hubungi petugas (tidak ada reset mandiri).</li>
     </ol>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s1-beranda.png", "judul" => "Gambar 1 — Beranda", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s1-beranda.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    @include("panduan.gambar", ["file" => "s1-beranda.png", "judul" => "Gambar 1 — Beranda", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s1-beranda.png lalu jalankan ulang php artisan panduan:pdf."])
     <h3>2.2 Mengisi wizard 4 langkah</h3>
     <ol>
         <li>Klik <b>Ajukan bantuan</b> → <b>Langkah 1</b>: isi data diri (NIK 16 angka, HP diawali 08/+62).</li>
@@ -60,19 +62,19 @@
         <li><b>Langkah 4</b>: periksa ringkasan (NIK tersamarkan), centang pernyataan, klik <b>Kirim pengajuan</b> sekali saja.</li>
         <li>Simpan <b>nomor pengajuan</b> (mis. BS-2026-PKH-00001) — bisa dibagikan via WhatsApp atau disimpan sebagai PDF.</li>
     </ol>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s2-wizard.png", "judul" => "Gambar 2 — Wizard langkah 3", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s2-wizard.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    @include("panduan.gambar", ["file" => "s2-wizard.png", "judul" => "Gambar 2 — Wizard langkah 3", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s2-wizard.png lalu jalankan ulang php artisan panduan:pdf."])
     <h3>2.3 Memantau status</h3>
     <ol>
         <li>Tanpa masuk akun: menu <b>Cek Status</b>, masukkan nomor + 4 digit terakhir NIK.</li>
         <li>Sebagai anggota: menu <b>Pengajuan Saya</b> menampilkan badge status dan linimasa (Diajukan → Dalam Verifikasi → Disetujui/Ditolak) beserta catatan petugas.</li>
         <li>Catatan "Perlu Perbaikan" berarti ada berkas yang harus dilengkapi.</li>
     </ol>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s3-linimasa.png", "judul" => "Gambar 3 — Linimasa status", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s3-linimasa.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    @include("panduan.gambar", ["file" => "s3-linimasa.png", "judul" => "Gambar 3 — Linimasa status", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s3-linimasa.png lalu jalankan ulang php artisan panduan:pdf."])
 
     <h2>3. Petugas: verifikasi dan laporan</h2>
     <h3>3.1 Meja kerja (Dashboard)</h3>
-    <p>Kartu <b>Antrean perlu ditindak</b> menampilkan pengajuan tertua di atas; badge <b>Terlambat/Menunggu N hari</b> menandai SLA. Ringkasan per status dan grafik 6 bulan di bawahnya.</p>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s4-dashboard.png", "judul" => "Gambar 4 — Dashboard panel", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s4-dashboard.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    <p>Kartu <b>Antrean perlu ditindak</b> menampilkan pengajuan tertua di atas; badge <b>Melewati SLA</b> menandai pengajuan yang melewati batas SLA. Ringkasan per status dan grafik 6 bulan di bawahnya.</p>
+    @include("panduan.gambar", ["file" => "s4-dashboard.png", "judul" => "Gambar 4 — Dashboard panel", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s4-dashboard.png lalu jalankan ulang php artisan panduan:pdf."])
     <h3>3.2 Memverifikasi pengajuan</h3>
     <ol>
         <li>Buka <b>Pengajuan</b> → gunakan tab (Perlu ditindak/Semua/per status) dan filter.</li>
@@ -80,13 +82,13 @@
         <li>Pilih status baru, tulis <b>catatan wajib</b> bila meminta perbaikan/menolak, simpan. Status final (Disetujui/Ditolak) hanya bisa dibuka kembali oleh Administrator.</li>
         <li>Pengajuan yang disetujui otomatis menjadi <b>Penerima</b> — tidak diinput manual.</li>
     </ol>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s5-detail.png", "judul" => "Gambar 5 — Detail pengajuan", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s5-detail.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    @include("panduan.gambar", ["file" => "s5-detail.png", "judul" => "Gambar 5 — Detail pengajuan", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s5-detail.png lalu jalankan ulang php artisan panduan:pdf."])
     <h3>3.3 Laporan</h3>
     <ol>
         <li>Atur rentang tanggal (ketik dd/mm/yyyy atau pakai pintasan), program, dan status.</li>
         <li>Klik <b>Ekspor PDF/Excel</b> (mengikuti filter, maks. 5.000 baris) atau <b>Cetak</b>. Setiap unduhan tercatat di Log.</li>
     </ol>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s6-laporan.png", "judul" => "Gambar 6 — Laporan", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s6-laporan.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    @include("panduan.gambar", ["file" => "s6-laporan.png", "judul" => "Gambar 6 — Laporan", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s6-laporan.png lalu jalankan ulang php artisan panduan:pdf."])
 
     <h2>4. Administrator</h2>
     <ol>
@@ -94,17 +96,16 @@
         <li><b>Peran &amp; Hak Akses</b>: centang izin per modul (program, pengajuan, penerima, laporan, pengguna, peran, log), simpan.</li>
         <li><b>Log Aktivitas</b>: cari aktivitas (masuk, verifikasi, unduhan) beserta pelakunya.</li>
     </ol>
-    <div class="ss"><b>@include("panduan.gambar", ["file" => "s7-peran.png", "judul" => "Gambar 7 — Matriks peran", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s7-peran.png lalu jalankan ulang php artisan panduan:pdf."])</div>
+    @include("panduan.gambar", ["file" => "s7-peran.png", "judul" => "Gambar 7 — Matriks peran", "cara" => "Simpan tangkapan sebagai docs/tangkapan/s7-peran.png lalu jalankan ulang php artisan panduan:pdf."])
 
     <h2>5. Tanya jawab</h2>
     <table>
         <tr><th>Pertanyaan</th><th>Jawaban</th></tr>
         <tr><td>Lupa nomor pengajuan?</td><td>Masuk akun → Pengajuan Saya, atau hubungi petugas dengan NIK.</td></tr>
         <tr><td>Foto gagal diunggah?</td><td>Maks. 2 MB; JPG/PNG/PDF (foto rumah hanya foto). Kecilkan dulu bila perlu.</td></tr>
-        <tr><td>Status tak berubah lama?</td><td>Pantau linimasa; badge "Terlambat" menjadi perhatian petugas.</td></tr>
+        <tr><td>Status tak berubah lama?</td><td>Pantau linimasa; badge "Melewati SLA" di panel menjadi perhatian petugas.</td></tr>
         <tr><td>Data salah setelah terkirim?</td><td>Tunggu catatan petugas, atau hubungi Dinas Sosial.</td></tr>
     </table>
 
-    <p class="kaki">Panduan SIBANSOS SBD · Halaman <span class="pagenum"></span> dari <span class="pagecount"></span></p>
 </body>
 </html>

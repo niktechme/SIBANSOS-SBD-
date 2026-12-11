@@ -1,4 +1,4 @@
-{{-- Demo SIBANSOS SBD untuk orang awam (dompdf-safe, tanpa screenshot). --}}
+{{-- Demo SIBANSOS SBD untuk orang awam (dompdf-safe, tangkapan di docs/tangkapan). --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,7 +6,7 @@
     <title>Demo SIBANSOS SBD untuk Semua</title>
     <style>
         @page { size: A4; margin: 1.8cm; }
-        body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #1e1a17; line-height: 1.6; }
+        body { font-family: 'DejaVu Sans', sans-serif; font-size: 12px; color: #1e1a17; line-height: 1.6; }
         .kop { text-align: center; margin-bottom: 4px; }
         .kop h1 { font-size: 24px; color: #1b2a49; margin: 0; }
         .kop p { margin: 2px 0 0; font-size: 12px; }
@@ -19,9 +19,11 @@
         .langkah td.nomor { width: 44px; text-align: center; font-size: 20px; font-weight: bold; color: #ffffff; background: #a23b2a; }
         .info { background: #e4e8f0; border-left: 4px solid #1b2a49; padding: 8px 10px; margin: 8px 0; font-size: 11.5px; }
         .tip { background: #f6efe3; border-left: 4px solid #c48a2c; padding: 8px 10px; margin: 8px 0; font-size: 11.5px; }
-        .pagenum:before { content: counter(page); }
-        .pagecount:before { content: counter(pages); }
-        .kaki { font-size: 9px; margin-top: 12px; text-align: center; }
+        h2, h3 { page-break-after: avoid; }
+        .gambar { page-break-inside: avoid; margin: 8px 0 14px; text-align: center; }
+        .gambar-judul { font-size: 12px; color: #1b2a49; margin: 0 0 4px; }
+        .gambar-bingkai { margin: 0; }
+        .gambar img { width: 100%; max-width: 100%; height: auto; border: 1px solid #ddd2bd; }
     </style>
 </head>
 <body>
@@ -54,7 +56,7 @@
 
     <h2>4. Alur petugas: dari antrean sampai laporan</h2>
     <table class="langkah">
-        <tr><td class="nomor">1</td><td><b>Lihat antrean.</b> Dasbor menampilkan pengajuan yang menunggu, termasuk yang sudah lewat 7 hari (ditandai "Terlambat").</td></tr>
+        <tr><td class="nomor">1</td><td><b>Lihat antrean.</b> Dasbor menampilkan pengajuan yang menunggu di kartu <b>Antrean perlu ditindak</b>, termasuk yang melewati batas SLA (ditandai <b>Melewati SLA</b>).</td></tr>
         <tr><td class="nomor">2</td><td><b>Periksa.</b> Buka detail: data pemohon, pratinjau berkas, dan riwayat. Satu orang tidak bisa mengajukan dua kali untuk program yang sama — sistem menolak otomatis.</td></tr>
         <tr><td class="nomor">3</td><td><b>Putuskan.</b> Minta perbaikan, setujui, atau tolak — selalu disertai catatan. Yang disetujui otomatis masuk daftar penerima.</td></tr>
         <tr><td class="nomor">4</td><td><b>Laporkan.</b> Saring periode/program/status, unduh PDF atau Excel untuk pimpinan.</td></tr>
@@ -85,7 +87,7 @@
     <p>Ikuti urutan ini saat demo. Setiap layar menjelaskan: <b>untuk apa</b> + <b>isi/klik di mana</b>.</p>
 
     <h3>7.1 Beranda (halaman depan)</h3>
-    <p><b>Untuk apa:</b> pintu masuk semua orang — ada tombol Ajukan, kolom Lacak cepat, angka layanan, daftar program, dan info terbaru.</p>
+    <p><b>Untuk apa:</b> pintu masuk semua orang — ada tombol <b>Ajukan bantuan</b>, kartu <b>Cek status pengajuan</b>, angka layanan, daftar program, dan info terbaru.</p>
     <p><b>Isi di mana:</b> kolom <i>Nomor pengajuan</i> + <i>4 digit NIK</i> lalu tekan <b>Lacak</b> untuk coba tanpa daftar.</p>
     @include('panduan.gambar', ['file' => 's1-beranda.png', 'judul' => 'Gambar — Beranda', 'cara' => 'Sudah tersedia di docs/tangkapan/s1-beranda.png.'])
 
@@ -124,7 +126,7 @@
     <p>Bagian ini khusus yang login sebagai petugas/admin di <b>/panel</b>. Pola tiap halaman sama: <b>saring/cari → buka → putuskan → tercatat otomatis</b>.</p>
 
     <h3>8.1 Dashboard (meja kerja)</h3>
-    <p><b>Untuk apa:</b> melihat antrean yang menunggu, yang terlambat, dan angka ringkas.</p>
+    <p><b>Untuk apa:</b> melihat antrean yang menunggu, yang melewati SLA, dan angka ringkas.</p>
     <p><b>Klik di mana:</b> menu <b>Dashboard</b> → klik angka/baris antrean untuk lompat ke detail.</p>
     @include('panduan.gambar', ['file' => 's4-dashboard.png', 'judul' => 'Gambar — Dashboard panel', 'cara' => 'Sudah tersedia di docs/tangkapan/s4-dashboard.png.'])
 
@@ -140,7 +142,7 @@
 
     <h3>8.4 Program (kelola bantuan + syarat berkas)</h3>
     <p><b>Untuk apa:</b> menambah/menutup program dan mengatur berkas wajib tiap program + kelompoknya.</p>
-    <p><b>Isi di mana:</b> menu <b>Program</b> → <b>Tambah</b>: kode, nama, deskripsi, periode, daftar berkas (nama + wajib + jenis) → <b>Simpan</b>. Program ber-pengajuan tidak bisa dihapus.</p>
+    <p><b>Isi di mana:</b> menu <b>Program</b> → <b>Tambah</b>: kode program, nama program, deskripsi, syarat kelayakan, prosedur, tanggal mulai–selesai, kelompok bantuan (opsional), daftar berkas (nama + wajib + jenis + keterangan) → <b>Simpan</b>. Program yang sudah ada pengajuan tidak bisa dihapus.</p>
     @include('panduan.gambar', ['file' => 'd-program-panel.png', 'judul' => 'Gambar — Form program', 'cara' => 'Masuk sebagai petugas1@sibansos.test, buka /panel/program/create di browser 1280px, simpan sebagai docs/tangkapan/d-program-panel.png, jalankan ulang php artisan demo:pdf.'])
 
     <h3>8.5 Informasi (pengumuman &amp; jadwal)</h3>
@@ -150,7 +152,7 @@
 
     <h3>8.6 Laporan (rekap + unduh)</h3>
     <p><b>Untuk apa:</b> angka untuk pimpinan + unduhan PDF/Excel.</p>
-    <p><b>Isi di mana:</b> menu <b>Laporan</b> → pilih pintasan (Bulan ini/Tahun ini) atau tanggal → program + status → <b>Tampilkan</b> → <b>Ekspor PDF/Excel</b>. Semua unduhan tercatat.</p>
+    <p><b>Isi di mana:</b> menu <b>Laporan</b> → pilih pintasan (Bulan ini / 3 bulan terakhir / Tahun ini) atau isi rentang tanggal → program + status → <b>Tampilkan</b> → unduh <b>Ekspor PDF/Excel</b> atau <b>Cetak</b>. Semua unduhan tercatat.</p>
     @include('panduan.gambar', ['file' => 's6-laporan.png', 'judul' => 'Gambar — Laporan', 'cara' => 'Sudah tersedia di docs/tangkapan/s6-laporan.png.'])
 
     <h3>8.7 Pengguna &amp; Peran (khusus admin)</h3>
@@ -175,6 +177,5 @@
     <p><b>Salah isi, bagaimana?</b> Selama belum diputuskan, petugas bisa meminta perbaikan; Anda lengkapi dari HP.</p>
     <p><b>Bisa untuk HP kentang?</b> Bisa. Halaman tetap jalan tanpa JavaScript dan foto otomatis dikecilkan sebelum dikirim.</p>
 
-    <p class="kaki">Demo SIBANSOS SBD · Halaman <span class="pagenum"></span> dari <span class="pagecount"></span></p>
 </body>
 </html>
